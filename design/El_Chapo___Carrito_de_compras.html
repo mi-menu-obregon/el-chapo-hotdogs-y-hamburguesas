@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Chapo — Carrito de compras</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b4f1d38f822f7b04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C81E1A',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#8E110E',
+        'on-primary-deep': '#FFFFFF',
+        'secondary': '#F5E018',
+        'on-secondary': '#1F1B19',
+        'accent-on-yellow': '#8E110E',
+        'surface': '#9B1412',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#7A0E0C',
+        'on-surface-container': '#FFFFFF',
+        'surface-pill': '#FFFFFF',
+        'on-surface-pill': '#1F1B19',
+        'outline': '#D94A45',
+        'outline-dark': '#5E0907',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fruktur"', 'sans-serif'],
+        'headline': ['"Overpass"', 'sans-serif'],
+        'title': ['"Overpass"', 'sans-serif'],
+        'body': ['"Overpass"', 'sans-serif'],
+        'label': ['"Overpass"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '900' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '800' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '800' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fruktur&amp;family=Overpass:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .menu-sunburst {
+      background-image: repeating-linear-gradient(
+        102deg,
+        #9B1412 0px,
+        #9B1412 72px,
+        #C81E1A 72px,
+        #C81E1A 144px
+      );
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen menu-sunburst flex flex-col">
+
+    <!-- TOP YELLOW DELIVERY BANNER (Shell Parity) -->
+    <header class="bg-secondary text-on-secondary border-b-4 border-outline-dark">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsVhsqzLEBqiWbA0RWbqrwajqtaCC6GHwBNYMZE7VlXN88TVdGl3rlEH6gQwxLKPb-W2edUjgKLlYIfTDKAHFJmyKlSUBUiBqmLi_JeqYdpOueN2D1XH_Xa4QB2S3jH4oqz7YkjpGFW_UPj7tecgLdci3OMYVPN2RSg0HPAHePGdrdOY5_wnqe7JauwsOmnXXern86ZYcqbXjmwGmDsYy4HT0MeXOB-JVS7xwAN7D6icRswEc2XzF_ouCX" alt="Repartidor El Chapo en moto" class="w-24 h-24 md:w-28 md:h-28 object-contain rounded-lg shrink-0" data-stitch-original-src="d7e8db466ef95361===../../images/el_chapo_scooter.jpg">
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent-on-yellow uppercase tracking-tight">
+              Servicio a domicilio:
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary">
+              EL CHAPO · Desde 2005
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-center gap-gutter-sm md:gap-gutter-md">
+          <a href="tel:6442261629" data-component-id="button-delivery-1" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-pill text-on-surface-pill hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile tabular-nums">6442 261629</span>
+          </a>
+          <a href="tel:6441004086" data-component-id="button-delivery-2" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-pill text-on-surface-pill hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile tabular-nums">6441 004086</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEXTUAL BACK BAR -->
+    <nav aria-label="Navegación del carrito" class="bg-surface-container border-b border-outline-dark">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../el-chapo-menu/ElChapoMenu.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-deep text-on-primary-deep border border-outline hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Volver al Menú</span>
+          </a>
+
+          <a href="../el-chapo-detalles-producto/ElChapoDetallesProducto.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-deep/70 text-on-primary-deep border border-outline/60 hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span data-design-text-token="label-lg">Detalles de producto</span>
+          </a>
+        </div>
+
+        <span id="cart-count-badge" data-component-id="badge-promo" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm uppercase">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count-text" data-design-text-token="label-sm" class="tabular-nums">3 productos</span>
+        </span>
+      </div>
+    </nav>
+
+    <!-- CART MAIN CONTENT -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- LEFT COLUMN: CART ITEMS & QUICK EXTRAS -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <section class="bg-surface-container rounded-xl border border-outline-dark p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline">
+              <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-container uppercase">
+                TU CARRITO
+              </h1>
+              <a href="../el-chapo-menu/ElChapoMenu.html" class="font-label text-label-sm text-secondary hover:underline">
+                <span data-design-text-token="label-sm">+ Agregar más platillos</span>
+              </a>
+            </div>
+
+            <!-- CART ITEMS LIST -->
+            <ul id="cart-items-list" class="flex flex-col gap-gutter-md">
+              <!-- Item 1 -->
+              <li class="cart-item rounded-lg bg-primary-deep/80 border border-outline/50 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md" data-unit-price="185" data-qty="1" data-name="Chapo especial (Con papas sazonadas + Torito)">
+                <div class="flex items-start gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3ueN6Wch3UQJ7KZUira-r5u1vbWalFzwdUBoqkGExdqNxNNSDxLy_w6kqjKjWwO2eZgRlfWkALk-GQe5U2w_CPh7uUA35Dp3dEI0HeXWHqN55OfvOa5agMd-g60ZKr3ayWnQ5En6eGYGhTE-qgaewxrAdK3EsNGzhWLknfXQRJYTjuO5udXn6racWV8h6kjFOMU8PPiWRPG_E8XZCGWWbm3mrgqC7cIko5zX5_MluQkfdxowFYAbFSUf0loY" alt="Chapo especial" class="w-16 h-16 object-cover rounded-lg shrink-0" data-stitch-original-src="d5d219bf409c122c===../../images/chapo_especial_dog.jpg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-primary-deep">Chapo especial</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Con papas sazonadas · + Torito (Promoción!!)</p>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-deep tabular-nums">170 + 15.00 c/u</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md shrink-0">
+                  <div class="inline-flex items-center gap-gutter-xs bg-surface-container rounded-full p-gutter-xs border border-outline/60">
+                    <button type="button" class="item-minus w-7 h-7 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg hover:bg-secondary" aria-label="Disminuir cantidad">−</button>
+                    <span class="item-qty w-6 text-center font-label text-label-lg text-on-surface-container tabular-nums">1</span>
+                    <button type="button" class="item-plus w-7 h-7 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg hover:bg-secondary" aria-label="Aumentar cantidad">+</button>
+                  </div>
+                  <span class="item-subtotal inline-flex items-center justify-center min-w-[60px] px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">185</span>
+                  <button type="button" class="item-remove text-secondary hover:text-on-surface-container p-gutter-xs" aria-label="Quitar producto">
+                    <span class="material-symbols-outlined text-title-md">delete</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Item 2 -->
+              <li class="cart-item rounded-lg bg-primary-deep/80 border border-outline/50 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md" data-unit-price="235" data-qty="1" data-name="Hamburguesa Extrema (Con papas a la francesa)">
+                <div class="flex items-start gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3DkOzWaXKUt5r5Lk4AI0I0DFr9dHDGD1fmCEucvF3Y561NFrpdMc3ASTv_gQ0kGqjmmho0zJN7t2TUgDNTGc7RsX1uVUfgtupGWw-FvXd_xE5oC8Dmfu_Z2yb8o4-cBKgD9M1bQW3OfYdyIX663tRl01ljL5prhmB15U3E7NL9CfXjDLyO7IF-HOHLG_XDrsGbzOdbITeZ9MNGB-uvZgCRPKmqa_Py34Z-uSypTnIozfjAjCd1-4bB3yKxoXa" alt="Hamburguesa Extrema" class="w-16 h-16 object-cover rounded-lg shrink-0" data-stitch-original-src="1847251e25f82ac1===../../images/hamburguesa_extrema.jpg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-primary-deep">Hamburguesa Extrema</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Con papas a la francesa · Carne, boneles, 2 quesos, jamón, tocino y salchicha</p>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-deep tabular-nums">235 c/u</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md shrink-0">
+                  <div class="inline-flex items-center gap-gutter-xs bg-surface-container rounded-full p-gutter-xs border border-outline/60">
+                    <button type="button" class="item-minus w-7 h-7 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg hover:bg-secondary" aria-label="Disminuir cantidad">−</button>
+                    <span class="item-qty w-6 text-center font-label text-label-lg text-on-surface-container tabular-nums">1</span>
+                    <button type="button" class="item-plus w-7 h-7 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg hover:bg-secondary" aria-label="Aumentar cantidad">+</button>
+                  </div>
+                  <span class="item-subtotal inline-flex items-center justify-center min-w-[60px] px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">235</span>
+                  <button type="button" class="item-remove text-secondary hover:text-on-surface-container p-gutter-xs" aria-label="Quitar producto">
+                    <span class="material-symbols-outlined text-title-md">delete</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- Item 3 -->
+              <li class="cart-item rounded-lg bg-primary-deep/80 border border-outline/50 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md" data-unit-price="130" data-qty="1" data-name="Papas Cargadas">
+                <div class="flex items-start gap-gutter-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkcnaV4jcUgqvfhDYWvX9VMTpdAlYGf3C8oA_yZ8QdbfP5OzdN7f67NHhTBh0pZX_D5xeFy2vBWPIYba47bxWtBRqMOKEi5AK6pBLDvLVyXN6uLbd4L0X7R_QIzA3jKove2zD4uL1pJpG2ow677xDm1vwDph2eRvc1o9IcOqO1KBzK6Baga13emQHo0Fj2EUC5nu1FujvFL10u5tUX0kbvRiotijXywmaGygHw-8pyHStlCOX6zR1e" alt="Papas Cargadas" class="w-16 h-16 object-cover rounded-lg shrink-0" data-stitch-original-src="858d9a4769a7eb00===../../images/el_chapo_logo.jpg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-primary-deep">Papas Cargadas</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Papas Sazonadas con queso manchego y chorizo.</p>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-deep tabular-nums">130 c/u</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-gutter-md shrink-0">
+                  <div class="inline-flex items-center gap-gutter-xs bg-surface-container rounded-full p-gutter-xs border border-outline/60">
+                    <button type="button" class="item-minus w-7 h-7 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg hover:bg-secondary" aria-label="Disminuir cantidad">−</button>
+                    <span class="item-qty w-6 text-center font-label text-label-lg text-on-surface-container tabular-nums">1</span>
+                    <button type="button" class="item-plus w-7 h-7 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg hover:bg-secondary" aria-label="Aumentar cantidad">+</button>
+                  </div>
+                  <span class="item-subtotal inline-flex items-center justify-center min-w-[60px] px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">130</span>
+                  <button type="button" class="item-remove text-secondary hover:text-on-surface-container p-gutter-xs" aria-label="Quitar producto">
+                    <span class="material-symbols-outlined text-title-md">delete</span>
+                  </button>
+                </div>
+              </li>
+            </ul>
+
+            <!-- EMPTY STATE -->
+            <div id="empty-cart-state" class="hidden py-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-display-lg text-secondary" aria-hidden="true">shopping_cart</span>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">Tu carrito está vacío</p>
+              <a href="../el-chapo-menu/ElChapoMenu.html" class="px-gutter-lg py-gutter-sm rounded-full bg-secondary text-on-secondary font-label text-label-lg">
+                <span data-design-text-token="label-lg">Explorar el Menú</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- QUICK ADD COMPLEMENTOS -->
+          <section class="bg-surface-container rounded-xl border border-outline-dark p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-secondary">
+              ¿Se te antoja algo más para acompañar?
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" class="quick-add flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-lg bg-primary-deep border border-outline/50 hover:bg-primary text-left transition-colors" data-add-name="Torito (Promoción!!)" data-add-desc="Chile Caribe Relleno De Queso, Envuelto En Tocino." data-add-price="15">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-deep">Torito (Promoción!!)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Chile Caribe relleno de queso</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-lg tabular-nums shrink-0">+ 15.00</span>
+              </button>
+
+              <button type="button" class="quick-add flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-lg bg-primary-deep border border-outline/50 hover:bg-primary text-left transition-colors" data-add-name="Orden aros de cebolla" data-add-desc="Botanas · Crujientes aros de cebolla." data-add-price="120">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-deep">Orden aros de cebolla</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Botanas</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums shrink-0">+ 120</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN: DELIVERY FORM & ORDER SUMMARY -->
+        <aside class="lg:col-span-5 bg-surface-container rounded-xl border border-outline-dark p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-container uppercase pb-gutter-sm border-b border-outline">
+            RESUMEN DE PEDIDO
+          </h2>
+
+          <!-- DELIVERY TYPE -->
+          <div role="tablist" aria-label="Tipo de entrega" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-lg bg-primary-deep border border-outline/50">
+            <button type="button" role="tab" aria-selected="true" class="delivery-mode px-gutter-sm py-gutter-xs rounded-md bg-secondary text-on-secondary font-label text-label-sm uppercase text-center transition-colors">
+              <span data-design-text-token="label-sm">A domicilio</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="delivery-mode px-gutter-sm py-gutter-xs rounded-md text-on-primary-deep hover:bg-primary font-label text-label-sm uppercase text-center transition-colors">
+              <span data-design-text-token="label-sm">Recoger</span>
+            </button>
+          </div>
+
+          <!-- CUSTOMER DETAILS -->
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Tu nombre</span>
+              <input type="text" placeholder="Ej. Carlos Mendoza" class="rounded-lg bg-primary-deep border-outline text-on-primary-deep placeholder:text-on-primary-deep/60 text-body-md focus:border-secondary focus:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Teléfono de contacto</span>
+              <input type="tel" placeholder="6442 ..." class="rounded-lg bg-primary-deep border-outline text-on-primary-deep placeholder:text-on-primary-deep/60 text-body-md tabular-nums focus:border-secondary focus:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Dirección / Referencias</span>
+              <textarea rows="2" placeholder="Calle, número, colonia y entre qué calles" class="rounded-lg bg-primary-deep border-outline text-on-primary-deep placeholder:text-on-primary-deep/60 text-body-md focus:border-secondary focus:ring-secondary"></textarea>
+            </label>
+          </div>
+
+          <!-- TOTALS -->
+          <div class="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container">Subtotal</span>
+              <span id="summary-subtotal" class="font-label text-label-lg text-on-surface-container tabular-nums">550</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Servicio a domicilio</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">A confirmar por teléfono</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline/60">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">Total estimado</span>
+              <span id="summary-total" data-design-text-token="headline-lg-mobile" class="px-gutter-md py-gutter-xs rounded-full bg-surface-pill text-on-surface-pill font-headline text-headline-lg-mobile tabular-nums">550</span>
+            </div>
+          </div>
+
+          <!-- CALL TO ORDER ACTIONS -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <a href="tel:6442261629" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg" class="tabular-nums">Confirmar pedido: 6442 261629</span>
+            </a>
+            <a href="tel:6441004086" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary-deep text-on-primary-deep border border-outline font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">moped</span>
+              <span data-design-text-token="label-lg" class="tabular-nums">Línea 2: 6441 004086</span>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER (Shell Parity) -->
+    <footer class="bg-secondary text-on-secondary border-t-4 border-outline-dark mt-auto">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkcnaV4jcUgqvfhDYWvX9VMTpdAlYGf3C8oA_yZ8QdbfP5OzdN7f67NHhTBh0pZX_D5xeFy2vBWPIYba47bxWtBRqMOKEi5AK6pBLDvLVyXN6uLbd4L0X7R_QIzA3jKove2zD4uL1pJpG2ow677xDm1vwDph2eRvc1o9IcOqO1KBzK6Baga13emQHo0Fj2EUC5nu1FujvFL10u5tUX0kbvRiotijXywmaGygHw-8pyHStlCOX6zR1e" alt="Logo El Chapo Desde 2005" class="w-16 h-16 object-contain rounded-lg" data-stitch-original-src="858d9a4769a7eb00===../../images/el_chapo_logo.jpg">
+          <div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-accent-on-yellow uppercase">EL CHAPO · DESDE 2005</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary">Hot Dogs, Hamburguesas, Boneless y Paquetes Pa&#39; Compartir</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-on-yellow uppercase">Servicio a domicilio:</span>
+          <a href="tel:6442261629" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums hover:opacity-90">6442 261629</a>
+          <a href="tel:6441004086" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums hover:opacity-90">6441 004086</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="858d9a4769a7eb00===../../images/el_chapo_logo.jpg">
+    (function () {
+      const list = document.getElementById('cart-items-list');
+      const emptyState = document.getElementById('empty-cart-state');
+      const countText = document.getElementById('cart-count-text');
+      const summarySubtotal = document.getElementById('summary-subtotal');
+      const summaryTotal = document.getElementById('summary-total');
+
+      function recalc() {
+        const items = list.querySelectorAll('.cart-item');
+        let total = 0;
+        let totalQty = 0;
+
+        items.forEach((li) => {
+          const unit = Number(li.getAttribute('data-unit-price') || 0);
+          const qty = Number(li.getAttribute('data-qty') || 1);
+          const sub = unit * qty;
+          li.querySelector('.item-qty').textContent = String(qty);
+          li.querySelector('.item-subtotal').textContent = String(sub);
+          total += sub;
+          totalQty += qty;
+        });
+
+        summarySubtotal.textContent = String(total);
+        summaryTotal.textContent = String(total);
+        countText.textContent = totalQty === 1 ? '1 producto' : `${totalQty} productos`;
+
+        if (items.length === 0) {
+          list.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+        } else {
+          list.classList.remove('hidden');
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      function bindRow(li) {
+        li.querySelector('.item-minus').addEventListener('click', () => {
+          const q = Number(li.getAttribute('data-qty') || 1);
+          if (q > 1) {
+            li.setAttribute('data-qty', String(q - 1));
+            recalc();
+          }
+        });
+        li.querySelector('.item-plus').addEventListener('click', () => {
+          const q = Number(li.getAttribute('data-qty') || 1);
+          li.setAttribute('data-qty', String(q + 1));
+          recalc();
+        });
+        li.querySelector('.item-remove').addEventListener('click', () => {
+          li.remove();
+          recalc();
+        });
+      }
+
+      list.querySelectorAll('.cart-item').forEach(bindRow);
+
+      document.querySelectorAll('.quick-add').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-add-name');
+          const desc = btn.getAttribute('data-add-desc');
+          const price = Number(btn.getAttribute('data-add-price') || 0);
+
+          const li = document.createElement('li');
+          li.className = 'cart-item rounded-lg bg-primary-deep/80 border border-outline/50 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md';
+          li.setAttribute('data-unit-price', String(price));
+          li.setAttribute('data-qty', '1');
+          li.setAttribute('data-name', name);
+          li.innerHTML = `
+            <div class="flex items-start gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkcnaV4jcUgqvfhDYWvX9VMTpdAlYGf3C8oA_yZ8QdbfP5OzdN7f67NHhTBh0pZX_D5xeFy2vBWPIYba47bxWtBRqMOKEi5AK6pBLDvLVyXN6uLbd4L0X7R_QIzA3jKove2zD4uL1pJpG2ow677xDm1vwDph2eRvc1o9IcOqO1KBzK6Baga13emQHo0Fj2EUC5nu1FujvFL10u5tUX0kbvRiotijXywmaGygHw-8pyHStlCOX6zR1e" alt="${name}" class="w-16 h-16 object-cover rounded-lg shrink-0" />
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-primary-deep">${name}</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">${desc}</p>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-deep tabular-nums">${price} c/u</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-gutter-md shrink-0">
+              <div class="inline-flex items-center gap-gutter-xs bg-surface-container rounded-full p-gutter-xs border border-outline/60">
+                <button type="button" class="item-minus w-7 h-7 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg hover:bg-secondary" aria-label="Disminuir cantidad">−</button>
+                <span class="item-qty w-6 text-center font-label text-label-lg text-on-surface-container tabular-nums">1</span>
+                <button type="button" class="item-plus w-7 h-7 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg hover:bg-secondary" aria-label="Aumentar cantidad">+</button>
+              </div>
+              <span class="item-subtotal inline-flex items-center justify-center min-w-[60px] px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">${price}</span>
+              <button type="button" class="item-remove text-secondary hover:text-on-surface-container p-gutter-xs" aria-label="Quitar producto">
+                <span class="material-symbols-outlined text-title-md">delete</span>
+              </button>
+            </div>
+          `;
+          list.appendChild(li);
+          bindRow(li);
+          recalc();
+        });
+      });
+
+      document.querySelectorAll('.delivery-mode').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.delivery-mode').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-secondary', active);
+            t.classList.toggle('text-on-secondary', active);
+            t.classList.toggle('text-on-primary-deep', !active);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

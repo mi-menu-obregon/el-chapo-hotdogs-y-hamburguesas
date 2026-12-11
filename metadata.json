@@ -1,0 +1,6 @@
+{
+  "name": "El Chapo — Menú Oficial",
+  "description": "Menú oficial de El Chapo (Desde 2005). Hot Dogs, Hamburguesas, Boneless, Botanas y Paquetes Pa' Compartir.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette */
+  --color-primary: #C81E1A;
+  --color-on-primary: #FFFFFF;
+  --color-primary-deep: #8E110E;
+  --color-on-primary-deep: #FFFFFF;
+  --color-secondary: #F5E018;
+  --color-on-secondary: #1F1B19;
+  --color-accent-on-yellow: #8E110E;
+  --color-surface: #9B1412;
+  --color-on-surface: #FFFFFF;
+  --color-surface-container: #7A0E0C;
+  --color-on-surface-container: #FFFFFF;
+  --color-surface-pill: #FFFFFF;
+  --color-on-surface-pill: #1F1B19;
+  --color-outline: #D94A45;
+  --color-outline-dark: #5E0907;
+
+  /* Spacing / Gutters */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Font Families */
+  --font-display: "Fruktur", sans-serif;
+  --font-headline: "Overpass", sans-serif;
+  --font-title: "Overpass", sans-serif;
+  --font-body: "Overpass", sans-serif;
+  --font-label: "Overpass", sans-serif;
+
+  /* Typography Scale */
+  --text-display-xl: 56px;
+  --text-display-xl--line-height: 62px;
+  --text-display-xl--letter-spacing: 0.5px;
+  --text-display-xl--font-weight: 400;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 38px;
+  --text-display-xl-mobile--letter-spacing: 0px;
+  --text-display-xl-mobile--font-weight: 400;
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 46px;
+  --text-display-lg--letter-spacing: 0.25px;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: 0px;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 900;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 900;
+
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 800;
+
+  --text-title-md: 18px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 600;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 500;
+
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 800;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 700;
+
+  /* Transition Timing */
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 220ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.menu-sunburst {
+  background-image: repeating-linear-gradient(
+    102deg,
+    #9B1412 0px,
+    #9B1412 72px,
+    #C81E1A 72px,
+    #C81E1A 144px
+  );
+}
+
+.starburst-promo {
+  clip-path: polygon(
+    50% 0%, 61% 14%, 78% 6%, 80% 24%, 98% 25%, 90% 42%,
+    100% 55%, 86% 66%, 92% 84%, 74% 84%, 68% 100%, 52% 90%,
+    36% 100%, 28% 84%, 10% 86%, 16% 68%, 0% 56%, 12% 42%,
+    4% 25%, 22% 24%, 24% 6%, 40% 14%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
