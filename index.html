@@ -1,33 +1,781 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>El Chapo — Menú Oficial (Desde 2005)</title>
-    <meta
-      name="description"
-      content="Menú oficial de El Chapo (Desde 2005). Hot Dogs, Hamburguesas, Boneless, Botanas y Paquetes Pa' Compartir con servicio a domicilio."
-    />
-    <meta property="og:title" content="El Chapo — Menú Oficial (Desde 2005)" />
-    <meta
-      property="og:description"
-      content="Hot Dogs, Hamburguesas, Boneless, Botanas y Paquetes Pa' Compartir con servicio a domicilio."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fruktur&family=Overpass:wght@500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="min-h-screen bg-surface text-on-surface font-body antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Chapo — Menú Oficial (Desde 2005)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b4f1d38f822f7b04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C81E1A',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#8E110E',
+        'on-primary-deep': '#FFFFFF',
+        'secondary': '#F5E018',
+        'on-secondary': '#1F1B19',
+        'accent-on-yellow': '#8E110E',
+        'surface': '#9B1412',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#7A0E0C',
+        'on-surface-container': '#FFFFFF',
+        'surface-pill': '#FFFFFF',
+        'on-surface-pill': '#1F1B19',
+        'outline': '#D94A45',
+        'outline-dark': '#5E0907',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fruktur"', 'sans-serif'],
+        'headline': ['"Overpass"', 'sans-serif'],
+        'title': ['"Overpass"', 'sans-serif'],
+        'body': ['"Overpass"', 'sans-serif'],
+        'label': ['"Overpass"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '900' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '900' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '800' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '800' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fruktur&amp;family=Overpass:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .menu-sunburst {
+      background-image: repeating-linear-gradient(
+        102deg,
+        #9B1412 0px,
+        #9B1412 72px,
+        #C81E1A 72px,
+        #C81E1A 144px
+      );
+    }
+    .starburst-promo {
+      clip-path: polygon(
+        50% 0%, 61% 14%, 78% 6%, 80% 24%, 98% 25%, 90% 42%,
+        100% 55%, 86% 66%, 92% 84%, 74% 84%, 68% 100%, 52% 90%,
+        36% 100%, 28% 84%, 10% 86%, 16% 68%, 0% 56%, 12% 42%,
+        4% 25%, 22% 24%, 24% 6%, 40% 14%
+      );
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen menu-sunburst flex flex-col">
+
+    <!-- TOP YELLOW DELIVERY BANNER -->
+    <header class="bg-secondary text-on-secondary border-b-4 border-outline-dark">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsVhsqzLEBqiWbA0RWbqrwajqtaCC6GHwBNYMZE7VlXN88TVdGl3rlEH6gQwxLKPb-W2edUjgKLlYIfTDKAHFJmyKlSUBUiBqmLi_JeqYdpOueN2D1XH_Xa4QB2S3jH4oqz7YkjpGFW_UPj7tecgLdci3OMYVPN2RSg0HPAHePGdrdOY5_wnqe7JauwsOmnXXern86ZYcqbXjmwGmDsYy4HT0MeXOB-JVS7xwAN7D6icRswEc2XzF_ouCX" alt="Repartidor El Chapo en moto" class="w-24 h-24 md:w-28 md:h-28 object-contain rounded-lg shrink-0" data-stitch-original-src="d7e8db466ef95361===../../images/el_chapo_scooter.jpg">
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent-on-yellow uppercase tracking-tight">
+              Servicio a domicilio:
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary">
+              EL CHAPO · Desde 2005
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row items-center gap-gutter-sm md:gap-gutter-md">
+          <a href="tel:6442261629" data-component-id="button-delivery-1" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-pill text-on-surface-pill hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile tabular-nums">6442 261629</span>
+          </a>
+          <a href="tel:6441004086" data-component-id="button-delivery-2" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface-pill text-on-surface-pill hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile tabular-nums">6441 004086</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY CATEGORY NAVIGATION -->
+    <nav aria-label="Categorías del menú" class="sticky top-0 z-30 bg-surface-container border-b border-outline-dark">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Filtrar menú" class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs md:pb-0">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="menu-tab shrink-0 px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Todo el Menú</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="hotdogs" class="menu-tab shrink-0 px-gutter-md py-gutter-xs rounded-full text-on-surface-container hover:bg-primary-deep font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Hot Dogs</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="boneless" class="menu-tab shrink-0 px-gutter-md py-gutter-xs rounded-full text-on-surface-container hover:bg-primary-deep font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Boneless</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="hamburguesas" class="menu-tab shrink-0 px-gutter-md py-gutter-xs rounded-full text-on-surface-container hover:bg-primary-deep font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Hamburguesas</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="compartir" class="menu-tab shrink-0 px-gutter-md py-gutter-xs rounded-full text-on-surface-container hover:bg-primary-deep font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Pa&#39; Compartir</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="botanas" class="menu-tab shrink-0 px-gutter-md py-gutter-xs rounded-full text-on-surface-container hover:bg-primary-deep font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Botanas &amp; Papas</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN MENU BOARD -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col gap-section">
+
+      <!-- BOARD 1: HOT DOGS + BONELESS + LOGO + BOTANAS + PAPAS + TORITOS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- LEFT COLUMN: HOT DOGS + BOTANAS + TORITOS -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+          <!-- HOT DOGS -->
+          <section id="hot-dogs" data-category="hotdogs" class="menu-section bg-surface-container rounded-xl p-gutter-md md:p-gutter-lg border border-outline-dark">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+              <h1 data-design-text-token="display-xl-mobile" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface-container uppercase tracking-wide">
+                HOT DOGS
+              </h1>
+              <div class="grid grid-cols-3 gap-gutter-xs text-center w-full sm:w-[230px] shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary leading-tight">Sin papas</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary leading-tight">Con papas a la francesa</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary leading-tight">Con papas sazonadas</span>
+              </div>
+            </div>
+
+            <ul class="divide-y divide-outline/60 mt-gutter-xs">
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Sencillo</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">50</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">65</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">70</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Jumbo</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">60</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">75</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">80</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Embarazado</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">65</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">80</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">85</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Chilidogo</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">70</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">85</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">90</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Quesidogo</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">65</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">80</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">85</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Quesijumbo</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">82</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">97</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">102</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Embarazado con queso</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">87</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">102</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">107</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Cocidos</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">50</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">65</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">70</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Mixto</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">57</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">72</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">77</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Chapo especial</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(pan grande con queso boneless y salchichas)</span>
+                </div>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">170</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">170</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">170</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Choridogos</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">90</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">105</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">110</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Hawaiano</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">75</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">90</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">95</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Philadogo</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">75</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">90</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">95</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Costcodogo</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">70</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">85</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">90</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- BOTANAS & TORITOS -->
+          <section id="botanas" data-category="botanas" class="menu-section flex flex-col gap-gutter-lg">
+            <div class="bg-surface-container rounded-xl p-gutter-md md:p-gutter-lg border border-outline-dark">
+              <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-container uppercase pb-gutter-sm border-b border-outline">
+                BOTANAS
+              </h2>
+              <ul class="divide-y divide-outline/60 mt-gutter-xs">
+                <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Orden aros de cebolla</span>
+                  <span class="inline-flex items-center justify-center min-w-[64px] px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">120</span>
+                </li>
+                <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Papas Cargadas</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Papas Sazonadas con queso manchego y chorizo.</span>
+                  </div>
+                  <span class="inline-flex items-center justify-center min-w-[64px] px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums shrink-0">130</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- TORITOS PROMO -->
+            <div class="bg-surface-container rounded-xl p-gutter-md md:p-gutter-lg border border-outline-dark flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-container uppercase">
+                  TORITOS
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container">
+                  Chile Caribe Relleno De Queso, Envuelto En Tocino.
+                </p>
+              </div>
+              <div class="starburst-promo bg-secondary text-on-secondary w-32 h-32 shrink-0 flex flex-col items-center justify-center text-center p-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-on-yellow uppercase leading-none">PROMOCIÓN!!</span>
+                <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-secondary tabular-nums leading-none mt-gutter-xs">15.00</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: BONELESS + EL CHAPO LOGO + PAPAS -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+
+          <!-- BONELESS -->
+          <section id="boneless" data-category="boneless" class="menu-section bg-surface-container rounded-xl p-gutter-md md:p-gutter-lg border border-outline-dark">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+              <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-container uppercase">
+                BONELESS
+              </h2>
+              <div class="grid grid-cols-3 gap-gutter-xs text-center w-full sm:w-[230px] shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary leading-tight">Sin papas</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary leading-tight">Con papas a la francesa</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary leading-tight">Con papas sazonadas</span>
+              </div>
+            </div>
+
+            <ul class="divide-y divide-outline/60 mt-gutter-xs">
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Chica</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[180px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">185</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">165</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">175</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Grande</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[180px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">225</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">205</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">215</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Gratinados</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[180px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">265</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">245</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">255</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Especiales</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[180px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">225</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">205</span>
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">215</span>
+                </div>
+              </li>
+              <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Ensalada Boneless</span>
+                <div class="grid grid-cols-3 gap-gutter-xs w-[180px] sm:w-[230px] shrink-0">
+                  <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">130</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- EL CHAPO MASCOT LOGO -->
+          <div class="flex flex-col items-center justify-center py-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkcnaV4jcUgqvfhDYWvX9VMTpdAlYGf3C8oA_yZ8QdbfP5OzdN7f67NHhTBh0pZX_D5xeFy2vBWPIYba47bxWtBRqMOKEi5AK6pBLDvLVyXN6uLbd4L0X7R_QIzA3jKove2zD4uL1pJpG2ow677xDm1vwDph2eRvc1o9IcOqO1KBzK6Baga13emQHo0Fj2EUC5nu1FujvFL10u5tUX0kbvRiotijXywmaGygHw-8pyHStlCOX6zR1e" alt="El Chapo Desde 2005" class="w-60 h-60 md:w-64 md:h-64 object-contain rounded-xl" data-stitch-original-src="858d9a4769a7eb00===../../images/el_chapo_logo.jpg">
+          </div>
+
+          <!-- PAPAS -->
+          <section id="papas" data-category="botanas" class="menu-section bg-surface-container rounded-xl p-gutter-md md:p-gutter-lg border border-outline-dark">
+            <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-container uppercase pb-gutter-sm border-b border-outline">
+              PAPAS
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md mt-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Papas Francesas</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Orden</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">90</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">1/2 Orden</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">70</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Salchipapas Francesas</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Orden</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">110</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">1/2 Orden</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">90</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Papas Sazonadas</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Orden</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">100</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">1/2 Orden</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">80</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Salchipapas Sazonadas</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Orden</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">120</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">1/2 Orden</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">100</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- BOARD 2: HAMBURGUESAS + PA' COMPARTIR -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- HAMBURGUESAS (LEFT COLUMN) -->
+        <section id="hamburguesas" data-category="hamburguesas" class="menu-section lg:col-span-7 bg-surface-container rounded-xl p-gutter-md md:p-gutter-lg border border-outline-dark">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm pb-gutter-sm border-b border-outline">
+            <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-container uppercase tracking-wide">
+              HAMBURGUESAS
+            </h2>
+            <div class="grid grid-cols-3 gap-gutter-xs text-center w-full sm:w-[230px] shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary leading-tight">Sin papas</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary leading-tight">Con papas a la francesa</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary leading-tight">Con papas sazonadas</span>
+            </div>
+          </div>
+
+          <ul class="divide-y divide-outline/60 mt-gutter-xs">
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Sencilla</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne y queso)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">95</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">115</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">120</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Tocino</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, queso y tocino)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">115</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">135</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">140</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Jamón</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, queso y jamón)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">110</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">130</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">135</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Texana</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, queso, jamón y tocino)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">125</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">145</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">150</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Mexicana</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, queso, jamón, tocino y chile verde)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">130</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">150</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">160</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Champiñón</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, queso, jamón, tocino y champiñón)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">130</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">150</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">160</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Hawaiana</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, queso, tocino y piña)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">130</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">150</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">160</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Cow</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Doble carne con queso)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">130</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">150</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">160</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Super Especial</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(doble carne, queso manchego, queso amarillo, jamón y tocino)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">150</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">171</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">176</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Pollo Boneless</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Boneless de pollo natural o bañados en BBQ o salsa Red Hot)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">140</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">160</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">165</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Pollo Especial</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Boneless, jamón, queso manchego y tocino)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">160</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">180</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">185</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Pollo a La Plancha</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Pechuga de pollo, queso)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">140</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">160</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">165</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Mixta</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, queso manchego, boneless, jamón y tocino)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">180</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">200</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">205</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Extrema</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, boneles, queso manchego, queso amarillo, jamón, tocino y salchicha para asar)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">215</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">235</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">245</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Suprema</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(3 carnes y 3 quesos)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">170</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">180</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">185</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Norteña</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, queso manchego, tocino y aros de cebolla)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">140</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">155</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">160</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Guacamole</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">(Carne, queso manchego, tocino y aguacate)</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs w-[195px] sm:w-[230px] shrink-0">
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">140</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">155</span>
+                <span class="inline-flex items-center justify-center py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">160</span>
+              </div>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Ingredientes extra</span>
+              <span class="inline-flex items-center justify-center min-w-[64px] px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">30</span>
+            </li>
+            <li class="py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-container">Carne extra</span>
+              <span class="inline-flex items-center justify-center min-w-[64px] px-gutter-sm py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">50</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- PA' COMPARTIR (RIGHT COLUMN) -->
+        <section id="pa-compartir" data-category="compartir" class="menu-section lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="bg-surface-container rounded-xl p-gutter-md md:p-gutter-lg border border-outline-dark flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-container uppercase pb-gutter-sm border-b border-outline">
+              PA&#39; COMPARTIR
+            </h2>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-primary-deep/80 border border-outline/40 p-gutter-md flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-deep">Paquete Amigo</h3>
+                <span class="px-gutter-md py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">190</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-secondary">2 hot dogs sencillos + Papas + Boneless.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-primary-deep/80 border border-outline/40 p-gutter-md flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-deep">Paquete Compañero</h3>
+                <span class="px-gutter-md py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">260</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-secondary">2 Hamburguesas sencillas + Papas + Boneless.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-primary-deep/80 border border-outline/40 p-gutter-md flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-deep">Combo Del Chapo</h3>
+                <span class="px-gutter-md py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">400</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-secondary">1 Ord. de Boneless + Aros de Cebolla + Papas + Salchicha Para Asar.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-primary-deep/80 border border-outline/40 p-gutter-md flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-deep">Combo Familiar</h3>
+                <span class="px-gutter-md py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">470</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-secondary">2 hot dogs sencillos + 2 Hamburguesas Tocino + Papas + Boneless.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-primary-deep/80 border border-outline/40 p-gutter-md flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-md">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-deep">Combo Mix</h3>
+                <span class="px-gutter-md py-0.5 rounded-full bg-surface-pill text-on-surface-pill font-label text-label-lg tabular-nums">240</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-secondary">1 hot dog normal + 1 Hamburguesa sencilla + Papas + Boneless.</p>
+            </article>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-secondary text-on-secondary border-t-4 border-outline-dark mt-auto">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkcnaV4jcUgqvfhDYWvX9VMTpdAlYGf3C8oA_yZ8QdbfP5OzdN7f67NHhTBh0pZX_D5xeFy2vBWPIYba47bxWtBRqMOKEi5AK6pBLDvLVyXN6uLbd4L0X7R_QIzA3jKove2zD4uL1pJpG2ow677xDm1vwDph2eRvc1o9IcOqO1KBzK6Baga13emQHo0Fj2EUC5nu1FujvFL10u5tUX0kbvRiotijXywmaGygHw-8pyHStlCOX6zR1e" alt="Logo El Chapo Desde 2005" class="w-16 h-16 object-contain rounded-lg" data-stitch-original-src="858d9a4769a7eb00===../../images/el_chapo_logo.jpg">
+          <div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-accent-on-yellow uppercase">EL CHAPO · DESDE 2005</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary">Hot Dogs, Hamburguesas, Boneless y Paquetes Pa&#39; Compartir</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-on-yellow uppercase">Servicio a domicilio:</span>
+          <a href="tel:6442261629" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums hover:opacity-90">6442 261629</a>
+          <a href="tel:6441004086" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums hover:opacity-90">6441 004086</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.menu-tab');
+      const sections = document.querySelectorAll('.menu-section');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.getAttribute('data-filter');
+
+          tabs.forEach((t) => {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', String(isSelected));
+            t.classList.toggle('bg-secondary', isSelected);
+            t.classList.toggle('text-on-secondary', isSelected);
+            t.classList.toggle('text-on-surface-container', !isSelected);
+          });
+
+          sections.forEach((section) => {
+            const cat = section.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              section.classList.remove('hidden');
+            } else {
+              section.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
